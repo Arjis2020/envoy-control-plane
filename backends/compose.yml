@@ -1,0 +1,33 @@
+x-common-services: &common-services
+  image: hashicorp/http-echo:1.0
+  networks:
+    - ecp-cluster-network
+
+services:
+  backend-bob:
+    <<: *common-services
+    container_name: backend-bob
+    command:
+      - "-text=bob"
+    ports:
+      - '5678:5678'
+
+  backend-alice:
+    <<: *common-services
+    container_name: backend-alice
+    command:
+      - "-text=alice"
+    ports:
+      - '5679:5678'
+
+  backend-jensen:
+    <<: *common-services
+    container_name: backend-jensen
+    command:
+      - "-text=jensen"
+    ports:
+      - '5680:5678'
+
+networks:
+  ecp-cluster-network:
+    external: true

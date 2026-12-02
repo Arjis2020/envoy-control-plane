@@ -1,0 +1,36 @@
+x-common-proxy: &common-proxy
+  image: envoyproxy/envoy:v1.32-latest
+  volumes:
+    - ./bootstrap.yml:/etc/envoy/envoy.yaml:ro
+  entrypoint: "/docker-entrypoint.sh -c /etc/envoy/envoy.yaml"
+  networks:
+    - ecp-cluster-network
+
+services:
+  edge-proxy-01:
+    <<: *common-proxy
+    container_name: edge-proxy-01
+    command: "--service-node edge-proxy-01"
+    ports:
+      - '9901:9901'
+      - '10000:10000'
+
+  edge-proxy-02:
+    <<: *common-proxy
+    container_name: edge-proxy-02
+    command: "--service-node edge-proxy-02"
+    ports:
+      - '9902:9901'
+      - '10001:10000'
+
+  edge-proxy-03:
+    <<: *common-proxy
+    container_name: edge-proxy-03
+    command: "--service-node edge-proxy-03"
+    ports:
+      - '9903:9901'
+      - '10002:10000'
+
+networks:
+  ecp-cluster-network:
+    external: true
